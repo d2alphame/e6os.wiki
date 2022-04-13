@@ -25,6 +25,6 @@ The valid section names are
 ```
 CODE - This maps to an executable read-only memory page
 RODT - Read-only Data. Maps to a page for read only data
-RWDT - Read-write Data. Maps to a page to/from which data can be read/written
+RWDT - Read-write Data. Maps to a page from/to which data can be read/written
 STCK - Stack. Maps to a push-down data page
 ```
