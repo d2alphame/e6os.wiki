@@ -4,7 +4,7 @@ E6os programs are 64-bits programs and are loaded at memory address 0x400000 (th
 ## The e6 Tag
 Within the first 65536 bytes of the binary image must be an e6 tag - a 64-byte data structure which marks the binary image for e6. The entire 64 bytes of the tag must be within the first 65536 bytes of the e6 binary and *must* be 8-byte aligned.
 
-The following is the structure of the e6 tag.
+The following is the structure of the e6 tag Note that all addresses are relative to the beginning of the executable binary.
 ```
 8 bytes Signature. The e6os signature string 'FOR E6OS'.
 4 bytes Entry Point. Relative offset from the beginning of the binary image to start executing code from
@@ -12,4 +12,19 @@ The following is the structure of the e6 tag.
 4 bytes Reserved. Reserved for future use.
 4 bytes Flags. Flags reserved for future use.
 8 bytes Xor checksum
+```
+The Mappings field should be set to 0 (or null bytes) if there are no mappings in the program
+
+## The Mappings
+The mappings tells e6 how to map the sections of the code. Each section must be page-aligned (2MB). Each entry in the Mappings has the following fields
+```
+4 bytes Section name. Determines how to map the section
+4 bytes Section offset. Relative offset into the executable where the section is. Must be 2MB aligned
+```
+The valid section names are
+```
+CODE - This maps to an executable read-only memory page
+RODT - Read-only Data. Maps to a page for read only data
+RWDT - Read-write Data. Maps to a page to/from which data can be read/written
+STCK - Stack. Maps to a push-down data page
 ```
