@@ -11,14 +11,14 @@ The following is the structure of the e6 tag Note that all addresses are relativ
 4 bytes Mappings. Relative offset from the beginning of the binary image where the mappings are located
 4 bytes Reserved. Reserved for future use.
 4 bytes Flags.
-8 bytes Xor checksum
+8 bytes Xor checksum. Xor checksum of this e6 tag.
 ```
+The Xor checksum is not used if the value in the field is zero. To get e6 to checksum, the value of the Xor Checksum field must be non-zero
 
 ### Flags
 The following are the bits in the Flags field and their uses
 ```
-bit 0 Skip Checksum. Loader doesn't do the checksum when this bit is set. Clear to do the checksum
-bit 1 Mappings. Set if Mappings is needed. Clear if there are no mappings or sections
+bit 0 Mappings. Set if Mappings is needed. Clear if there are no mappings or sections
 ```
 All the other bits are reserved for future use.
 
