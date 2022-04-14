@@ -18,7 +18,7 @@ The following is the structure of the e6 tag Note that all addresses are relativ
 The following are the bits in the Flags field and their uses
 ```
 bit 0 Skip Checksum. Loader doesn't do the checksum when this bit is set. Clear to do the checksum
-bit 1 Ignore Mappings. Set to ignore the Mappings field. Set this field if there are no mappings or sections
+bit 1 Mappings. Set if Mappings is needed. Clear if there are no mappings or sections
 ```
 All the other bits are reserved for future use.
 
