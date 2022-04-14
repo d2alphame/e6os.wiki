@@ -10,12 +10,19 @@ The following is the structure of the e6 tag Note that all addresses are relativ
 4 bytes Entry Point. Relative offset from the beginning of the binary image to start executing code from
 4 bytes Mappings. Relative offset from the beginning of the binary image where the mappings are located
 4 bytes Reserved. Reserved for future use.
-4 bytes Flags. Flags reserved for future use.
+4 bytes Flags.
 8 bytes Xor checksum
 ```
-The Mappings field should be set to 0 (or null bytes) if there are no mappings in the program
 
-## The Mappings
+### Flags
+The following are the bits in the Flags field and their uses
+```
+bit 0 Skip Checksum. Loader doesn't do the checksum when this bit is set. Clear to do the checksum
+bit 1 Ignore Mappings. Set to ignore the Mappings field. Set this field if there are no mappings or sections
+```
+All the other bits are reserved for future use.
+
+### The Mappings
 The mappings tells e6 how to map the sections of the code. Each section must be page-aligned (2MB). Each entry in the Mappings has the following fields
 ```
 4 bytes Section name. Determines how to map the section
