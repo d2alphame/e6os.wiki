@@ -8,9 +8,20 @@ BITS 64
 ORG 0x400000
 
 ; The e6 tag. This tag must be anywhere within the first 64kb (65536 bytes) of the resulting binary and must be 8-byte aligned.
-E6_Signature: db 'FOR E60S'         ; The e6 signature
-E6_EntryPoint: dd                   ; The entry point. A jump is made here to start executing the program  
-E6_Mappings: dd 0x00                ; Set to any value, since mappings will not be used here
-E6_Reserved: dd 0x00                ; Reserved for future use just set to 0
-E6_Flags: dd 0x00                   ; Clear bit 0 since mappings will not be used
+E6_Signature db 'FOR E60S'         ; The e6 signature
+E6_EntryPoint dd                   ; The entry point. A jump is made here to start executing the program  
+E6_Mappings dd 0x00                ; Set to any value, since mappings will not be used here
+E6_Reserved dd 0x00                ; Reserved for future use just set to 0
+E6_Flags dd 0x00                   ; Clear bit 0 since mappings will not be used
+E6_XorChecksum dd 0x00             ; Set this to 0 so the OS doesn't check, otherwise calculate the checksum and put it in this field
+
+; Note that all 64-bytes of the e6 tag above must be within the first 64kb of the executable binary file
+
+
+mov rsi, hello_message
+call print_string
+jmp $
+
+hello_message_len dd 
+hello_message db 'Hello World!'
 ```
