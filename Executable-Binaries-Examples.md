@@ -38,9 +38,9 @@ BITS 64
 ORG 0x400000
 
 ; The e6 tag. This tag must be anywhere within the first 64kb (65536 bytes) of the resulting binary and must be 8-byte aligned.
-E6_Signature     db 'FOR E6OS'         ; The e6 signature. Can be anywhere with
+E6_Signature     db 'FOR E6OS'         ; The e6 signature
 E6_EntryPoint    dd entry_point - $$   ; The entry point. Code starts executing from here 
-E6_Mappings      dd E6_Sections - $$   ; The location of the Mappings
+E6_Mappings      dd E6_Sections - $$   ; The location of the Mappings. Can be anywhere within the executable
 E6_Reserved      dd 0x00               ; Reserved for future use just set to 0
 E6_Flags         dd 0x01               ; Set the first bit (bit 0) because there's mappings
 E6_XorChecksum   dq 0x00               ; Set this to 0 so the OS doesn't check, otherwise calculate the checksum and put it in this field
@@ -52,11 +52,16 @@ E6_Sections:
     dd 0x400000                        ; 4MB from the beginning of this executable
 
 entry_point:
+jmp START
+
+
+align 0x200000
+START:
 jmp $
 
-align 200000
-
-some_data_len dd some_data - end_some_data
+align 0x200000
+DATA:
+some_data_len dd end_some_data - some_data
 some_data db 'Some Data.'
 end_some_data
 ```
