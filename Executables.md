@@ -19,11 +19,12 @@ The Xor checksum is not used if the value in the field is zero. To get e6 to che
 The following are the bits in the Flags field and their uses
 ```
 bit 0 Mappings. Set if Mappings is needed. Clear if there are no mappings or sections
+bit 1 Small Pages. Set to use 4kb pages. E6 uses 2MB pages by default. When this is set, sections may be aligned to 4kb
 ```
 All the other bits are reserved for future use.
 
 ### The Mappings
-The mappings tells e6 how to map the sections of the code. Each section must be page-aligned (2MB). Each entry in the Mappings has the following fields
+The mappings tells e6 how to map the sections of the code. Each section must be page-aligned (2MB by default and 4KB if the Small Pages flag is set). Each entry in the Mappings has the following fields
 ```
 4 bytes Section name. Determines how to map the section
 4 bytes Section offset. Relative offset into the executable where the section is. Must be 2MB aligned
