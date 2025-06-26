@@ -2,11 +2,14 @@
 
 When a program is loaded, the following pieces of data are passed to the program  
 
-#### Minor Version (Offset 0, size 1, unsigned byte)
-Minor version of this structure which is passed to the program
+*__Size (offset 0, size 1, unsigned byte)__*  
+The size in bytes of this data structure.  
 
-#### Major Version (Offset 1, size 1, unsigned byte):
-Major version of this structure which is passed to the program
+*__Minor Version (offset 1, size 1, unsigned byte)__*  
+Minor version of this structure which is passed to the program.  
 
-#### Flags (Offset 2, size 1, unsigned byte):
+*__Major Version (offset 2, size 1, unsigned byte)__*  
+Major version of this structure which is passed to the program.  
+
+*__Flags (offset 2, size 1, unsigned byte)__*  
 Flags. The following describe the bits of the flag
