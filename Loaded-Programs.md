@@ -18,4 +18,15 @@ Flags. The following describe the bits of the flag.
           1 - Launched automatically when the OS booted up  
           2 - Launched by another program  
           3 - Unused  
-+ _2 to 7: Reserved for future use_
++ _2 to 7: Reserved for future use_. 
+
+*__Command (offset 4, size 2, pointer to tiny string)__*  
+Command line with which the program was called. This is what the user typed at
+the keyboard to invoke the program.  
+
+*__Input File (offset 6, size 2, pointer to tiny string)__*  
+Pointer to a full path of input file. Read from this file as if reading from a
+terminal with a keyboard.  
+
+*__Output File (offset 8, size 2, pointer to tiny string)__*.  
+Pointer to full path of output file. Write to this file as if printing to the screen of a terminal.
