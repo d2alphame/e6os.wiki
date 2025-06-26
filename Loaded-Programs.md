@@ -13,14 +13,16 @@ Major version of this structure which is passed to the program.
 
 *__Flags (offset 3, size 1, unsigned byte)__*  
 Flags. The following describe the bits of the flag.  
-+ _0 to 1: How the program was launched_  
-          0 - Launched by typing name at command line  
-          1 - Launched automatically when the OS booted up  
-          2 - Launched by another program  
-          3 - Unused  
-+ _2 to 7: Reserved for future use_. 
++ _Bits 0 to 1: How the program was launched_  
+          00 - Launched by typing name at command line  
+          01 - Launched automatically when the OS booted up  
+          10 - Launched by another program  
+          11 - Launched by reading the command line from a file  
++ _Bit 2: Keyboard present: Set to 1 if there's a keyboard present at the terminal_
++ _Bit 3: Screen present: Set to 1 if there's a monitor present at the terminal_
++ _Bits 4 to 7: Reserved for future use_. 
 
-*__Command (offset 4, size 2, pointer to tiny string)__*  
+*__Command Line (offset 4, size 2, pointer to tiny string)__*  
 Command line with which the program was called. This is what the user typed at
 the keyboard to invoke the program.  
 
@@ -30,3 +32,6 @@ terminal with a keyboard.
 
 *__Output File (offset 8, size 2, pointer to tiny string)__*.  
 Pointer to full path of output file. Write to this file as if printing to the screen of a terminal.
+
+All of the above as well as the strings pointed to are contained within the first 2MiB of the program's
+virtual memory. 
